@@ -28,8 +28,6 @@ char* p4_header_in (void);
 
 char pf_number2digit(p4cell n);
 
-void pf_call (p4xt xt);
-
 char * pf_tick_nfa (void);
 
 void pf_skip_spaces(void);

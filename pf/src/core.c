@@ -440,17 +440,6 @@ FCode (p4_dup)
     SP[0] = SP[1];
 }
 
-/** EXECUTE ( some-xt* -- ??? ) [ANS]
- * run the execution-token on stack - this will usually
- * trap if it was null for some reason, see => >EXECUTE
- simulate:
-  : EXECUTE >R EXIT ;
- */
-FCode (p4_execute)
-{
-    pf_call ((p4xt) *SP++);
-}
-
 /** FILL ( mem-ptr mem-len char# -- ) [ANS]
  * fill a memory area with the given char, does now
  * simply call memset()
@@ -759,7 +748,6 @@ WORDS (core) =
     P4_FXco ("DEPTH",        p4_depth),
     P4_FXco ("DROP",         p4_drop),
     P4_FXco ("DUP",          p4_dup),
-    P4_FXco ("EXECUTE",      p4_execute),
     P4_FXco ("FILL",         p4_fill),
     P4_FXco ("INVERT",       p4_invert),
     P4_FXco ("MAX",          p4_max),

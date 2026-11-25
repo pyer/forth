@@ -554,6 +554,16 @@ FCode (pf_count)
 }
 
 /* -------------------------------------------------------------- */
+/** EXECUTE ( some-xt* -- ??? ) [ANS]
+ * run the execution-token on stack - this will usually
+ * trap if it was null for some reason
+ */
+FCode (pf_execute)
+{
+    pf_call ((p4xt) *SP++);
+}
+
+/* -------------------------------------------------------------- */
 int pf_find_word(void)
 {
     register char *nfa;
@@ -1252,6 +1262,7 @@ WORDS (interpret) =
     P4_FXco ("CHAR",         pf_char),
     P4_FXco ("COUNT",        pf_count),
     P4_FXco ("FIND",         pf_find),
+    P4_FXco ("EXECUTE",      pf_execute),
     P4_FXco ("HERE",         pf_here),
     P4_FXco ("HOLD",         pf_hold),
     P4_FXco ("PAD",          pf_pad),
