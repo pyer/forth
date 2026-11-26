@@ -85,20 +85,6 @@ void* p4_dict_allocate (int items, int size, int align, void** lower, void** upp
 }
 /************************************************************************/
 
-/*
- * things => ABORT has to initialize
- */
-void abort_system (void)
-{
-    BASE = 10;
-    SP = S0;        /* stacks */
-#if defined PF_WITH_FLOATING
-    FP = F0;
-    precision = 6;
-#endif
-}
-
-/************************************************************************/
 extern WORDS(compiler);
 extern WORDS(core);
 extern WORDS(exception);
@@ -158,10 +144,12 @@ void pf_init_system() /* main_init */
     }
 
     /* -------- cold boot stage ------- */
-    abort_system();
-    /* Wipe the dictionary: */
+    BASE = 10;
+    /* Wipe the dictionary */
     memset (dict, 0, (dictlimit - dict));
     DP = dict;
+    /* Init stack */
+    SP = S0;
     /* Load primitive words */
     pf_load_words (core_WORDS);
     pf_load_words(compiler_WORDS);
@@ -171,6 +159,8 @@ void pf_init_system() /* main_init */
     pf_load_words(shell_WORDS);
     pf_load_words(exception_WORDS);
 #if defined PF_WITH_FLOATING
+    FP = F0;
+    precision = 6;
     pf_load_words(floating_WORDS);
 #endif
     pf_load_words(signals_WORDS);
@@ -255,7 +245,11 @@ int main (int argc, char** argv)
     switch (setjmp (jump_loop)) {
     /* classify unhandled throw codes */
     case 'A': /* do abort */
-        abort_system();
+        SP = S0;        /* stacks */
+#if defined PF_WITH_FLOATING
+        FP = F0;
+        precision = 6;
+#endif
         break;
     case 'X': /* do quit */
         pf_cr_();
