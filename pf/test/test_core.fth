@@ -58,7 +58,6 @@ S" check C@         " tmp C@ 42 = check
 S" check DEPTH      " depth tmp ! 0 0 0 depth tmp @ - tmp ! drop drop drop tmp @ 3 = check
 S" check DROP       " true false drop check
 S" check DUP        " tmp @ dup = check
-S" check EXECUTE    " ' true execute check
 S" check FILL       " tmp 2 0 fill tmp @ 0= check
 S" check INVERT     " -1 invert 0= check
 S" check MAX        " 7 6 max 7 = check
@@ -96,6 +95,7 @@ Test{
 base @ PAD ! ( PAD is used as a temporary variable )
 S" check BASE       " base @ 10 = check
 S" check DECIMAL    " base @ PAD ! decimal base @ PAD @ base ! 10 = check
+S" check EXECUTE    " ' true execute check
 S" check HEX        " base @ PAD ! hex     base @ PAD @ base ! 16 = check
 
     ( "SOURCE",       pf_source)
