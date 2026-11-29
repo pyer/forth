@@ -1,5 +1,10 @@
 #include <stdio.h>
- 
+
+void fun(void)
+{
+  puts("fun");
+}
+
 int main(void)
 {
   long int x;
@@ -18,5 +23,10 @@ int main(void)
   x=sizeof(void*);
   printf("Size of void*   is %ld bytes, ie %ld bits\n", x, 8*x );
  
+  void (*p)() = &fun;
+  printf( "%p %p %p %p\n", x, *p, fun, &fun);
+  (*p)();
+
+
   return 0;
 }
