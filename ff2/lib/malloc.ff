@@ -1,0 +1,7 @@
+\ malloc.ff  --  dynamic memory allocation via libc malloc/free
+needs fixup.ff
+:. _malloc "malloc" fixup ;
+:  malloc 1 dup _malloc #call ; ( size -- addr )
+:. _free "free" fixup ;
+:  free 1 dup _free #call drop ; ( addr -- )
+" malloc" features append ;
