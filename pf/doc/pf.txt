@@ -1100,10 +1100,15 @@ SEED              ( x -- )
 
 NOW               ( -- sec# min# hrs# day# month# year# )
                   Return the broken down current time.
-             See: .NOW.
+             See: .NOW, TIME.
 
 .NOW              ( sec# min# hrs# day# month# year# -- )
                   Display date and time in ISO 8601 format without the time zone.
+             See: NOW.
+
+TIME              ( -- sec# )
+                  Return the current time as the number of seconds since the Epoch,
+                  1970-01-01 00:00:00 +0000 (UTC).
              See: NOW.
 
 .S                ( -- )

@@ -49,7 +49,7 @@ FCode (pf_seed)
 }
 
 /** NOW ( -- sec# min# hrs# day# month# year# ) [ANS]
- * return the broken down current time
+ * returns the broken down current time
  */
 FCode (pf_now)
 {
@@ -67,11 +67,22 @@ FCode (pf_now)
     SP[0] = tm->tm_year + 1900;
 }
 
+/** TIME ( -- sec# )
+ * returns the current time as the number of seconds since the Epoch,
+       1970-01-01 00:00:00 +0000 (UTC).
+ */
+FCode (pf_time)
+{
+    *--SP = (p4cell)time(NULL);
+}
+
 WORDS (facility) =
 {
     P4_FXco ("MS",     pf_ms),
     P4_FXco ("RANDOM", pf_random),
     P4_FXco ("SEED",   pf_seed),
     P4_FXco ("NOW",    pf_now),
+    P4_FXco ("TIME",   pf_time),
     P4_END
 };
+
