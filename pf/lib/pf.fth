@@ -8,6 +8,7 @@
 : hex     16 base ! ;
 
 32 CONSTANT BL
+: quote 34 emit ;
 
 ( shebang )
 : #!/usr/bin/pf ;

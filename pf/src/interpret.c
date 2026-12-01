@@ -6,8 +6,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <limits.h>
-#include <ctype.h>
 #include <errno.h>
 #include <setjmp.h>
 
@@ -152,7 +150,7 @@ char * cfa_to_name (p4xt xt)
          * and assume that it is the flags/count field for the NAME */
         if ((NAMEFLAGS(p) & P4xFLAG) && ((unsigned)NAMELEN(p) == n))
             return p;
-        if (! isprint(*p))
+        if (*p<32 || *p>127) // not printable
             return NULL;
     }
     return NULL;
@@ -412,7 +410,7 @@ void pf_skip_spaces(void)
     int   n = length;
     int   i = to_in;
 
-    while ( i < n && isascii (q[i]) && isspace (q[i]) )
+    while ( i < n && q[i] == ' ' )
              i++;
     to_in = i;
 }
@@ -744,8 +742,6 @@ FCode (pf_dot_quote)
         FX_COMPILE (pf_dot_quote);
         pf_parse_comma_quote_();
     } else {
-//        pf_skip_spaces();
-//        to_in++;    // skip only one space
         pf_parse_word('"');
         pf_type ((const char *)word_ptr, word_len);
     }
@@ -975,9 +971,7 @@ char* p4_header_comma (const char *name, int len)
     if (len == 0)
         p4_throw (P4_ON_ZERO_NAME);
     
-#   define CHAR_SIZE_MAX      ((1 << CHAR_BIT)-1)
-    if (len > NAME_SIZE_MAX || len > CHAR_SIZE_MAX)
-    {
+    if (len > NAME_SIZE_MAX) {
         pf_outf("\nERROR: name too long '%.*s'", len, name);
         p4_throw (P4_ON_NAME_TOO_LONG);
     }
@@ -1050,28 +1044,6 @@ char* pf_word ( char del )
     *here++ = (char)word_len;
     for ( n = word_len; n>0; n-- )
         *here++ = *p++;
-    *here = 0; // zero-terminated string
-    return (char *)DP;
-}
-
-/* same as pf_word but convert the word to capital letters if any
-*/
-char* cap_word ( char del )
-{
-    char *here = (char *)DP;
-    char *p;
-    int   n;
-    char  c;
-    pf_skip_spaces();
-    pf_parse_word(del);
-    p = (char *)word_ptr;
-    *here++ = (char)word_len;
-    for ( n = word_len; n>0; n-- ) {
-        c = *p++;
-        if ( c>='a' && c<='z')
-            c -= 32;
-        *here++ = c;
-    }
     *here = 0; // zero-terminated string
     return (char *)DP;
 }

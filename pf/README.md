@@ -6,6 +6,10 @@ PF doesn't comply to Forth-2012 because a lot of words are missing.
 
 Implemented words are Forth-2012 compliant.
 
+## Interpreter
+
+"Hello" is the same as S" Hello".
+
 ## Core words
 
 Some words are not implemented.
