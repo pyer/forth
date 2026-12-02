@@ -858,15 +858,15 @@ FCode (pf_dot_paren)
  */
 p4cell * cfa_to_body (p4xt xt)
 {
-    if (! xt) return P4_TO_BODY (xt);
+    if (! xt) return CFA_TO_BODY (xt);
 
     if (*xt == pf_create_RT_ ||
              *xt == pf_does_RT_ || 
              *xt == pf_defer_RT_) {
-        return P4_TO_DOES_BODY(xt); 
+        return CFA_TO_DOES_BODY(xt);
     } else { /* it's not particularly right to let primitives return a body... */
              /* but otherwise we would have to if-check all known var-RTs ... */
-        return P4_TO_BODY(xt);
+        return CFA_TO_BODY(xt);
     }
 }
 

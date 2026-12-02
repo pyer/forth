@@ -299,7 +299,7 @@ P4RUNTIME(pf_builds, pf_builds_RT);
 FCode (pf_defer_RT)
 {
     register p4xt xt;
-    xt = * (p4xt*) P4_TO_DOES_BODY(P4_BODY_FROM((WP_PFA))); /* check IS-field */
+    xt = * (p4xt*) CFA_TO_DOES_BODY(BODY_TO_CFA((WP_PFA))); /* check IS-field */
     if (xt) {
         execute (xt);
     }
@@ -335,7 +335,7 @@ FCode (pf_does_execution)
     p4xt xt;
     xt = name_to_cfa (LATEST);
     *xt = pf_does_RT_;
-    *P4_TO_DOES_CODE(xt) = IP; /* into CFA[1] */
+    *CFA_TO_DOES_CODE(xt) = IP; /* into CFA[1] */
     pf_semicolon_execution_();   /* double-EXIT */
 }
 
@@ -358,7 +358,7 @@ FCode (pf_does)
 
         xt = name_to_cfa (LATEST);
         *xt = pf_does_RT_;
-        *P4_TO_DOES_CODE(xt) = (p4xt*) DP; /* into CFA[1] */
+        *CFA_TO_DOES_CODE(xt) = (p4xt*) DP; /* into CFA[1] */
 
         /* now, see pf_colon */
         CSP = SP;
@@ -372,8 +372,8 @@ P4COMPILE (pf_does, pf_does_execution, P4_SKIPS_NOTHING);
  */
 FCode (pf_does_RT)
 {
-    *--SP = (p4cell) P4_TO_DOES_BODY(WP);  /* from CFA[2] */
-    *--RP = IP; IP = *P4_TO_DOES_CODE(WP); /* from CFA[1] */
+    *--SP = (p4cell) CFA_TO_DOES_BODY(WP);  /* from CFA[2] */
+    *--RP = IP; IP = *CFA_TO_DOES_CODE(WP); /* from CFA[1] */
 }
 P4RUNTIME(pf_does, pf_does_RT);
 

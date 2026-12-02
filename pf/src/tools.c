@@ -261,12 +261,12 @@ void pf_decompile_rest (char* nfa, p4xt *ip)
  simulate:
    : SEE  [COMPILE] ' (SEE) ;
  */
-
 FCode (pf_see)
 {
-    char* nfa = pf_tick_nfa();
-    p4xt    xt  = LINK_TO_CFA(name_to_link(nfa));
-    p4xt* rest = (p4xt*) P4_TO_BODY(xt);
+    char*  nfa = pf_tick_nfa();
+    char** lfa = name_to_link(nfa);
+    p4xt    xt = LINK_TO_CFA(lfa);
+    p4xt* rest = (p4xt*) CFA_TO_BODY(xt);
 
     pf_cr_();
 

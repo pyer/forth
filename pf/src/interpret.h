@@ -8,13 +8,12 @@ extern char *LATEST;
 extern p4cell BASE;
 
 /* you must differentiate between VAR-style body and DOES-style body */
-#define CFA_TO_LINK(C)   ((char**)(C) - 1 )
-#define LINK_TO_CFA(C)   ((p4xt)(C) + 1 )
-
-#define P4_TO_BODY(C)     ((p4cell *)((p4xt)(C) + 1))
-#define P4_BODY_FROM(P)   ((p4xt)((p4cell *)(P) - 1))
-#define P4_TO_DOES_BODY(C)  ((p4cell *)((p4xt)(C) + 2))
-#define P4_TO_DOES_CODE(C)  ((p4xt **)((p4xt)(C) + 1))
+#define CFA_TO_LINK(C)       ((char**)(C) - 1 )
+#define LINK_TO_CFA(C)       ((p4xt)(C) + 1 )
+#define CFA_TO_BODY(C)       ((p4cell *)((p4xt)(C) + 1))
+#define BODY_TO_CFA(P)       ((p4xt)((p4cell *)(P) - 1))
+#define CFA_TO_DOES_BODY(C)  ((p4cell *)((p4xt)(C) + 2))
+#define CFA_TO_DOES_CODE(C)  ((p4xt **)((p4xt)(C) + 1))
 
 char** name_to_link (const char* p);
 p4xt name_to_cfa (const char *p);
