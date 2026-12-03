@@ -272,6 +272,7 @@ FCode (pf_create)
     FX_RUNTIME (pf_create);
     FX_RCOMMA (0);
 }
+
 P4RUNTIME(pf_create, pf_create_RT);
 
 /** "((<BUILDS))" ( -- pfa ) [HIDDEN]
@@ -332,8 +333,7 @@ P4RUNTIME(pf_defer, pf_defer_RT);
  */
 FCode (pf_does_execution)
 {
-    p4xt xt;
-    xt = name_to_cfa (LATEST);
+    p4xt xt = name_to_cfa (LATEST);
     *xt = pf_does_RT_;
     *CFA_TO_DOES_CODE(xt) = IP; /* into CFA[1] */
     pf_semicolon_execution_();   /* double-EXIT */
@@ -353,10 +353,8 @@ FCode (pf_does)
         FX_COMPILE (pf_does);
     } else {
         /* NOTE: some details depend on pf_does_execution above */
-        p4xt xt;
         pf_align_();
-
-        xt = name_to_cfa (LATEST);
+        p4xt xt = name_to_cfa (LATEST);
         *xt = pf_does_RT_;
         *CFA_TO_DOES_CODE(xt) = (p4xt*) DP; /* into CFA[1] */
 
