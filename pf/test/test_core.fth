@@ -120,10 +120,13 @@ S" check COUNT      " HERE 1 c, 66 c, COUNT 1 = swap C@ 66 = AND check
 HERE 4 C, CHAR C C, CHAR H C, CHAR A C, CHAR R C, CONSTANT STRING1
 S" check FIND standard word  " STRING1 find -1 = swap ' CHAR = AND check
 HERE 1 C, CHAR [ C, CONSTANT STRING2
-IMMEDIATE \ Set the last created word STRING immediate
+IMMEDIATE \ Set the last created word STRING2 immediate
 S" check FIND immediate word " STRING2 find  1 = swap ' [ = AND check
 HERE 3 C, CHAR N C, CHAR O C, CHAR P C, CONSTANT STRING3
 S" check FIND undefined word " STRING3 find  0 = swap STRING3 = AND check
+
+}Test
+cr
 
     ( "HOLD",         pf_hold)
     ( "PAD",          pf_pad)
@@ -138,6 +141,11 @@ S" check FIND undefined word " STRING3 find  0 = swap STRING3 = AND check
     ( ".(",           pf_dot_paren)
     ( "INCLUDE",      pf_include)
     ( "INCLUDED",     pf_included)
+
+." Testing compiler words"
+Test{
+( Be sure factorial uses RECURSE )
+S" check RECURSE    " 4 factorial 24 = check
 
 }Test
 

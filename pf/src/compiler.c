@@ -447,6 +447,26 @@ FCode (pf_immediate)
 }
 
 /* -------------------------------------------------------------- */
+/** RECURSE ( ? -- ? ) [ANS]
+ * when creating a colon word the name of the currently-created
+ * word is smudged, so that you can redefine a previous word
+ * of the same name simply by using its name. Sometimes however
+ * one wants to recurse into the current definition instead of
+ * calling the older definition. The => RECURSE word does it
+ * exactly this.
+   traditionally the following code had been in use:
+   : GREAT-WORD [ UNSMUDGE ] DUP . 1- ?DUP IF GREAT-WORD THEN ;
+   now use
+   : GREAT-WORD DUP . 1- ?DUP IF RECURSE THEN ;
+ */
+FCode (p4_recurse)
+{
+    pf_Q_comp_();
+    p4xt xt = name_to_cfa (LATEST);
+    FX_XCOMMA (xt);
+}
+
+/* -------------------------------------------------------------- */
 /** "," ( value* -- | value# -- | value -- [?] ) [ANS]
  * store the value in the dictionary
  simulate:
@@ -1112,6 +1132,7 @@ WORDS (compiler) =
     P4_SXco (";",            pf_semicolon),
     P4_SXco ("EXIT",         pf_exit),
     P4_FXco ("IMMEDIATE",    pf_immediate),
+    P4_IXco ("RECURSE",      p4_recurse),
     P4_FXco (",",            pf_comma),
     P4_FXco ("C,",           pf_c_comma),
     P4_FXco ("ALIGN",        pf_align),

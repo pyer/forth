@@ -10,6 +10,10 @@
 32 CONSTANT BL
 : quote 34 emit ;
 
+: factorial ( n -- n! )
+  dup 2 < if drop 1 exit then
+  dup 1- recurse * ;
+
 ( shebang )
 : #!/usr/bin/pf ;
 
