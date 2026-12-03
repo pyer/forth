@@ -21,13 +21,9 @@ char * cfa_to_name (p4xt xt);
 p4cell * cfa_to_body (p4xt xt);
 
 void pf_load_words(const p4Word wl[]);
-
-char* p4_header_comma (const char *name, int len);
-char* p4_header_in (void);
-
+void p4_header_in (void);
 char pf_number2digit(p4cell n);
-
-char * pf_tick_nfa (void);
+char* pf_tick_nfa (void);
 
 void pf_skip_spaces(void);
 void pf_parse_word( char delimiter );

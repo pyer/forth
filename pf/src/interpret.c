@@ -77,7 +77,7 @@ FCode (pf_source)
 /** BASE ( -- a-addr )
  * a-addr is the address of a cell containing the current number-conversion radix {{2...36}}
  */
-FCode (pf_base)            
+FCode (pf_base)
 {
     *--SP = (p4cell)&BASE;
 }
@@ -86,7 +86,7 @@ FCode (pf_base)
 /** LATEST ( -- nfa )
  * return the NFA of the latest created word
  */
-FCode (pf_latest)            
+FCode (pf_latest)
 {
     *--SP = (p4cell) LATEST;
 }
@@ -241,7 +241,7 @@ int pf_digit2number (char c, p4cell *n, p4cell base)
 }
 
 /* -------------------------------------------------------------- */
-/* search all word lists in the search order for name, return NFA 
+/* search all word lists in the search order for name, return NFA
  * (we use the id speedup here - the first WLs have each a unique bitmask
  *  in the wl->id. Especially the FORTH wordlist can be present multiple
  *  time - even in being just search via wl->also. With w->id each is just
@@ -267,7 +267,7 @@ char* pf_find (const char *nm, int l)
         upper[n] = c;
     }
     upper[n] = 0; // zero-terminated string
-        /* this thread does contain some upper-case defs 
+        /* this thread does contain some upper-case defs
            AND lower-case input shall match those definitions */
         char *nfa = LATEST;        /* NFA of most recently CREATEd header */
         while (nfa) {
@@ -715,8 +715,8 @@ FCode (pf_dot_r)
 FCode (pf_parse_comma_quote)
 {
     pf_parse_word('"');
-    const char *s = word_ptr;    
-    int len   = word_len; 
+    const char *s = word_ptr;
+    int len   = word_len;
     *DP++ = len;                /* store count byte */
     while (--len >= 0)          /* store string */
         *DP++ = *s++;
@@ -861,7 +861,7 @@ p4cell * cfa_to_body (p4xt xt)
     if (! xt) return CFA_TO_BODY (xt);
 
     if (*xt == pf_create_RT_ ||
-             *xt == pf_does_RT_ || 
+             *xt == pf_does_RT_ ||
              *xt == pf_defer_RT_) {
         return CFA_TO_DOES_BODY(xt);
     } else { /* it's not particularly right to let primitives return a body... */
@@ -884,73 +884,14 @@ FCode (pf_to_body)
 }
 
 /* -------------------------------------------------------------- */
-void pf_load_words (const p4Word wl[])
-{
-  const p4Word *w = wl;
-  while ( w ) {
-    /* the C-name is really type-byte + count-byte away */
-    char type = *w->name;
-
-    word_ptr = ((char*)(w->name+2));
-    word_len = -1;
-
-    switch (type) {
-    case 'X': // immediate smart-word (semant)
-        p4_Semant* semant = (p4_Semant*)(void*)(w->ptr);
-        p4_header_in();
-        FX_SCOMMA ( semant->comp );
-        if (! (semant ->name))
-            semant ->name = (char*)( word_ptr-1 ); 
-        /* discard const */
-        /* BEWARE: the arg' name must come from a wordset entry to
-           be both static and have a byte in front that could be 
-           a maxlen
-        */
-        NAMEFLAGS(LATEST) |= P4xIMMEDIATE;
-        break;
-    case 'r': // creates a word with special runtime
-        p4_Runtime* runtime  = ((p4_Runtime *) (w->ptr));
-        p4_header_in();
-        FX_SCOMMA ( runtime->comp );
-        break;
-    case 'p': // ordinary primitive
-        *--SP = (p4cell)(w->ptr);
-        p4_header_in();   /* the p4code directly */
-        FX_SCOMMA ( *SP ); 
-        ((*(p4cell **)&(SP))++);
-        break;
-    case 'P': // immediate primitive
-        *--SP = (p4cell)(w->ptr);
-        p4_header_in();   /* the p4code directly */
-        FX_SCOMMA ( *SP ); 
-        ((*(p4cell **)&(SP))++);
-        NAMEFLAGS(LATEST) |= P4xIMMEDIATE;
-        break;
-    case 'c': // CONSTANT
-        *--SP = (p4cell)(w->ptr);
-        pf_constant_();
-        break;
-    case 'E': // End of words list
-        return;
-    default:
-        pf_outf("\nERROR: unknown typecode for loadlist entry "
-              "0x%x -> \"%s\"", 
-              type, word_ptr);
-    } /*switch*/
-    w++;
-  } /* while ( w ) */
-
-}
-
-/* -------------------------------------------------------------- */
 /**
- * make a new dictionary entry in the word list identified by wid 
+ * make a new dictionary entry in the word list identified by wid
  *                   ( TODO: delete the externs in other code portions)
  * This function is really ifdef'd a lot because every implementation
  * needs to be (a) fast because it is used heavily when loading a forth
  * script and (b) robust to bad names like non-ascii characters and (c)
  * each variant has restrictions on header field alignments.
- * 
+ *
  */
 void name_to_caps(char *dest, const char *src, int len)
 {
@@ -964,13 +905,13 @@ void name_to_caps(char *dest, const char *src, int len)
     }
 }
 
-char* p4_header_comma (const char *name, int len)
+void p4_header_comma (const char *name, int len)
 {
     char *last = LATEST;
     /* move exception handling to the end of this word - esp. nametoolong */
     if (len == 0)
         p4_throw (P4_ON_ZERO_NAME);
-    
+
     if (len > NAME_SIZE_MAX) {
         pf_outf("\nERROR: name too long '%.*s'", len, name);
         p4_throw (P4_ON_NAME_TOO_LONG);
@@ -981,11 +922,11 @@ char* p4_header_comma (const char *name, int len)
 
     /* and now, do the p4_string_comma ... */
 # if defined PF_WITH_FFA
-    /* for the FFA style we have to insert a flag byte before the 
+    /* for the FFA style we have to insert a flag byte before the
      * string that might be HERE via a WORD call. However that makes
-     * the string to move UP usually - so we have to compute the overall 
-     * size of the namefield first and its gaps, then move it */ 
-    DP += 2; DP += len; pf_align_(); 
+     * the string to move UP usually - so we have to compute the overall
+     * size of the namefield first and its gaps, then move it */
+    DP += 2; DP += len; pf_align_();
     name_to_caps(DP-len, name, len);
     LATEST = DP-len -1;      /* point to count-byte before the name */
     *LATEST = len;           /* set the count-byte */
@@ -995,7 +936,7 @@ char* p4_header_comma (const char *name, int len)
      * only if() in this code which will skip over the memcpy() call if
      * WORD $HEADER, was called. At the same time we do not look for any
      * overlaps - when memcpy runs lower-to-upper address then this is
-     * okay with strings shortened at HERE - but there *are* rare cases 
+     * okay with strings shortened at HERE - but there *are* rare cases
      * that this could fail. That's the responsibility of the user code
      * to avoid this by copying into a scratch pad first. Easy I'd say.
      */
@@ -1008,11 +949,10 @@ char* p4_header_comma (const char *name, int len)
     pf_align_();
 # endif
     FX_PCOMMA (last); /* create the link field... */
-    return LATEST;
 }
 
 /* -------------------------------------------------------------- */
-char* p4_header_in (void)
+void p4_header_in (void)
 {
     /* quick path for wordset-loader: */
     if (word_len == -1) {
@@ -1022,8 +962,7 @@ char* p4_header_in (void)
       pf_parse_word(' ');
     }
     *DP = 0; /* PARSE-WORD-NOHERE */
-    char *h = p4_header_comma (word_ptr, word_len);
-    return h;
+    p4_header_comma (word_ptr, word_len);
 }
 
 /* -------------------------------------------------------------- */
@@ -1175,22 +1114,81 @@ FCode (pf_included)
 }
 
 /* -------------------------------------------------------------- */
+void pf_load_words (const p4Word wl[])
+{
+  const p4Word *w = wl;
+  while ( w ) {
+    /* the C-name is really type-byte + count-byte away */
+    char type = *w->name;
+
+    word_ptr = ((char*)(w->name+2));
+    word_len = -1;
+
+    switch (type) {
+    case 'X': // immediate smart-word (semant)
+        p4_Semant* semant = (p4_Semant*)(void*)(w->ptr);
+        p4_header_in();
+        FX_SCOMMA ( semant->comp );
+        if (! (semant ->name))
+            semant ->name = (char*)( word_ptr-1 );
+        /* discard const */
+        /* BEWARE: the arg' name must come from a wordset entry to
+           be both static and have a byte in front that could be
+           a maxlen
+        */
+        NAMEFLAGS(LATEST) |= P4xIMMEDIATE;
+        break;
+    case 'r': // creates a word with special runtime
+        p4_Runtime* runtime  = ((p4_Runtime *) (w->ptr));
+        p4_header_in();
+        FX_SCOMMA ( runtime->comp );
+        break;
+    case 'p': // ordinary primitive
+        *--SP = (p4cell)(w->ptr);
+        p4_header_in();   /* the p4code directly */
+        FX_SCOMMA ( *SP );
+        ((*(p4cell **)&(SP))++);
+        break;
+    case 'P': // immediate primitive
+        *--SP = (p4cell)(w->ptr);
+        p4_header_in();   /* the p4code directly */
+        FX_SCOMMA ( *SP );
+        ((*(p4cell **)&(SP))++);
+        NAMEFLAGS(LATEST) |= P4xIMMEDIATE;
+        break;
+    case 'c': // CONSTANT
+        *--SP = (p4cell)(w->ptr);
+        pf_constant_();
+        break;
+    case 'E': // End of words list
+        return;
+    default:
+        pf_outf("\nERROR: unknown typecode for loadlist entry "
+              "0x%x -> \"%s\"",
+              type, word_ptr);
+    } /*switch*/
+    w++;
+  } /* while ( w ) */
+
+}
+
+/* -------------------------------------------------------------- */
 /*
 
 <# # #>  #S  >IN  '  (
 BASE CONVERT >NUMBER
 FIND
-HERE  HOLD PAD  SIGN  
+HERE  HOLD PAD  SIGN
 . .(
 >BODY
 
 not implemented
 -TRAILING
 DECIMAL HEX
-DEFINITIONS  
-FORGET  FORTH  
+DEFINITIONS
+FORGET  FORTH
 U.
-#TIB TIB  WORD 
+#TIB TIB  WORD
 
 not here
 U.
