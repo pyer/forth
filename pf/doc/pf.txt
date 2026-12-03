@@ -430,12 +430,6 @@ CMOVE>                      "c-move-up"
                   character-by-character from higher addresses to lower addresses.
              See: CMOVE.
 
-COMPILE,                    "compile-comma"
-  Interpretation: Interpretation semantics for this word are undefined.
-       Execution: ( xt -- )
-                  Append the execution semantics of the definition represented by xt to
-                  the execution semantics of the current definition.
-
 CONSTANT          ( x "<spaces>name" -- )
                   Skip leading space delimiters.  Parse name delimited by a space.  Create
                   a definition for name with the execution semantics defined below.
@@ -1026,14 +1020,6 @@ XOR               ( x1 x2 -- x3 )
         Run-time: ( -- char )
                   Place char, the value of the first character of name, on the stack.
              See: CHAR.
-
-[COMPILE]                   "bracket-compile"
-  Interpretation: Interpretation semantics for this word are undefined.
-     Compilation: ( "<spaces>name" -- )
-                  Skip leading space delimiters.  Parse name delimited by a space.  Find
-                  name.  If name has other than default compilation semantics, append them
-                  to the current definition; otherwise append the execution semantics of
-                  name.  An ambiguous condition exists if name is not found.
 
 \                           "backslash"
      Compilation: Perform the execution semantics given below.

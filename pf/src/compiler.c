@@ -669,30 +669,6 @@ FCode (p4_right_bracket)
     STATE = P4_TRUE;
 }
 
-/** "COMPILE," ( some-xt* -- ) [ANS]
- * place the execution-token on stack into the dictionary - in
- * traditional forth this is not even the least different than
- * a simple => , but in call-threaded code there's a big
- * difference - so COMPILE, is the portable one. Unlike
- * => COMPILE , => [COMPILE] and => POSTPONE
- */
-FCode (pf_compile_comma)
-{
-    FX_XCOMMA ((p4xt)( *SP++ ));
-}
-
-/** [COMPILE] ( [word] -- ) [ANS]
- * while compiling the next word will be place in the currently
- * defined word no matter if that word is immediate (like => IF )
- * - compare with => COMPILE and => POSTPONE
- */
-FCode (pf_bracket_compile)
-{
-    pf_Q_comp_();
-    pf_tick_();
-    pf_compile_comma_();
-}
-
 /* -------------------------------------------------------------- */
 #define  FX_BRANCH  (IP = (p4xt*)*IP)
 #define FX_SKIP_BRANCH  (IP++)
@@ -1095,7 +1071,7 @@ IMMEDIATE
 CONSTANT  
 VARIABLE
 LITERAL  
-[']  [COMPILE]  ]
+[']  ]
 
 IF ELSE THEN
 BEGIN UNTIL WHILE REPEAT AGAIN
@@ -1104,7 +1080,6 @@ VOCABULARY
 
 not implemented
 +LOOP
-COMPILE
 
 not here
 ."
@@ -1146,8 +1121,6 @@ WORDS (compiler) =
     P4_FXco ("]",            pf_right_bracket),
     P4_SXco ("[']",          pf_bracket_tick),
     P4_SXco ("[CHAR]",       pf_bracket_char),
-    P4_FXco ("COMPILE,",     pf_compile_comma),
-    P4_IXco ("[COMPILE]",    pf_bracket_compile),
 /*
     P4_IXco ("BRANCH",    pf_branch),
     P4_IXco ("?BRANCH",    pf_q_branch),

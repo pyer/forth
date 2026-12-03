@@ -258,8 +258,6 @@ void pf_decompile_rest (char* nfa, p4xt *ip)
  *  source text. If you defined your own control structures or
  *  use extended control-flow patterns, the indentation may be
  *  suboptimal.
- simulate:
-   : SEE  [COMPILE] ' (SEE) ;
  */
 FCode (pf_see)
 {

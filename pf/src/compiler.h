@@ -98,7 +98,6 @@ FCode (pf_backward_mark);
 FCode (pf_backward_resolve);
 FCode (pf_forward_mark);
 FCode (pf_forward_resolve);
-FCode (pf_bracket_compile);
 
 FCode (pf_create_RT);
 FCode (pf_create);
