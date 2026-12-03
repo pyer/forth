@@ -14,7 +14,7 @@ variable stack-depth
 : errors+
   1 errors +! ;
 
-: check ( flag -- )
+: check ( addr count flag -- )
   tests+
   if success+ drop drop
   else type ." failed" cr errors+ then ;
