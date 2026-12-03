@@ -113,6 +113,8 @@ create foo
 S" check HERE       " ' foo >body here = check
 S" check >BODY      " ' foo >body here = check
 S" check NAME>CFA   " ' foo latest name>cfa = check
+create bar
+S" check NAME>LFA   " ' foo latest name>lfa @ name>cfa = check
 
 S" check CHAR       " CHAR B 66 = check
 S" check COUNT      " HERE 1 c, 66 c, COUNT 1 = swap C@ 66 = AND check
