@@ -854,15 +854,14 @@ FCode (pf_dot_paren)
 /* -------------------------------------------------------------- */
 /* >BODY is known to work on both DOES-style and VAR-style words
  * and it will even return the thread-local address of remote-style words
- * (DOES-style words are <BUILDS CREATE and DEFER in ans-forth-mode)
+ * (DOES-style words are <BUILDS and CREATE)
  */
 p4cell * cfa_to_body (p4xt xt)
 {
     if (! xt) return CFA_TO_BODY (xt);
 
     if (*xt == pf_create_RT_ ||
-             *xt == pf_does_RT_ ||
-             *xt == pf_defer_RT_) {
+             *xt == pf_does_RT_) {
         return CFA_TO_DOES_BODY(xt);
     } else { /* it's not particularly right to let primitives return a body... */
              /* but otherwise we would have to if-check all known var-RTs ... */

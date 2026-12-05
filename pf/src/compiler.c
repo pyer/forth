@@ -294,39 +294,6 @@ FCode (pf_builds)
 }
 P4RUNTIME(pf_builds, pf_builds_RT);
 
-/** ((DEFER)) ( -- )
- * runtime of => DEFER words
- */
-FCode (pf_defer_RT)
-{
-    register p4xt xt;
-    xt = * (p4xt*) CFA_TO_DOES_BODY(BODY_TO_CFA((WP_PFA))); /* check IS-field */
-    if (xt) {
-        execute (xt);
-    }
-}
-
-/** DEFER ( 'word' -- )
- * create a new word with ((DEFER))-semantics
- simulate:
-   : DEFER  CREATE 0, DOES> ( the ((DEFER)) runtime ) 
-      @ ?DUP IF EXECUTE THEN ;
-   : DEFER  DEFER-RT HEADER 0 , ;
- *
- * declare as <c>"DEFER deferword"</c>  <br>
- * and set as <c>"['] executionword IS deferword"</c>
- * (in pfe, you can also use <c>TO deferword</c> to set the execution)
- */
-FCode (pf_defer)
-{
-//    FX_RUNTIME_HEADER;
-    p4_header_in();
-    FX_RUNTIME (pf_defer);
-    FX_XCOMMA (0); /* <-- leave it blank (may become chain-link later) */
-    FX_XCOMMA (0); /* <-- put XT here in fig-mode */
-}
-P4RUNTIME(pf_defer, pf_defer_RT);
-
 /* -------------------------------------------------------------- */
 /** "(DOES>)" ( -- pfa ) [HIDDEN]
  * execution compiled by => DOES>
@@ -862,9 +829,9 @@ FCode (pf_leave_execution)
 FCode (pf_leave)
 {
     FX_COMPILE (pf_leave);
-//    RP += 3;        /* terminate loop */
 }
 P4COMPILE (pf_leave, pf_leave_execution, P4_SKIPS_NOTHING);
+
 /** "((LOOP))" ( -- ) [HIDDEN]
  * execution compiled by => LOOP
  */

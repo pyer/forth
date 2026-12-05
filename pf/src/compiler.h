@@ -103,8 +103,6 @@ FCode (pf_create_RT);
 FCode (pf_create);
 FCode (pf_builds_RT);
 FCode (pf_builds);
-FCode (pf_defer_RT);
-FCode (pf_defer);
 FCode (pf_does_RT);
 FCode (pf_does);
 
