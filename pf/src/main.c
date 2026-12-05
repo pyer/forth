@@ -96,6 +96,7 @@ extern WORDS(floating);
 extern WORDS(interpret);
 extern WORDS(shell);
 extern WORDS(signals);
+extern WORDS(string);
 extern WORDS(terminal);
 extern WORDS(tools);
 
@@ -164,6 +165,7 @@ void pf_init_system() /* main_init */
     pf_load_words(floating_WORDS);
 #endif
     pf_load_words(signals_WORDS);
+    pf_load_words(string_WORDS);
     pf_load_words(tools_WORDS);
     pf_load_words(facility_WORDS);
 

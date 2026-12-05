@@ -51,9 +51,6 @@ S" check C@         " tmp C@ 42 = check
 (  CELLS        p4_cells)
 (  CHAR+        p4_char_plus)
 (  CHARS        p4_chars)
-(  CMOVE        p4_cmove)
-(  CMOVE>       p4_cmove_up)
-(  MOVE         p4_move)
 
 S" check DEPTH      " depth tmp ! 0 0 0 depth tmp @ - tmp ! drop drop drop tmp @ 3 = check
 S" check DROP       " true false drop check
@@ -78,7 +75,6 @@ cr
 ." Testing core extension words"
 Test{
 
-(  BLANK        p4_blank)
 (  ERASE        p4_erase)
 S" check FALSE    " false 0=  check
 S" check TRUE     " true -1 = check

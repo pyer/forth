@@ -360,55 +360,6 @@ FCode (p4_chars)
     *SP *= sizeof (char);
 }
 
-/** CMOVE ( from-ptr to-ptr len# -- )
- *  memcpy an area from->to for len bytes, starting at
- *  the lower addresses, see => CMOVE>
- */
-FCode (p4_cmove)
-{
-    char *p = (char *)SP[2];
-    char *q = (char *)SP[1];
-    p4cell n = SP[0];
-    SP+=3;
-    while (n--)
-        *q++ = *p++;
-}
-
-/** CMOVE> ( from-ptr to-ptr len# -- )
- *  memcpy an area from->to for len bytes, starting 
- *  with the higher addresses, see => CMOVE
- */
-FCode (p4_cmove_up)
-{
-    char *p = (char *)SP[2];
-    char *q = (char *)SP[1];
-    p4cell n = SP[0];
-    SP+=3;
-    p += n;
-    q += n;
-    while (n--)
-        *--q = *--p;
-}
-
-/** MOVE ( from-ptr to-ptr move-len -- ) [ANS]
- *  memcpy an area from->to for len bytes, dealing with overlapping regions
- */
-FCode (p4_move)
-{
-    unsigned char *p = (unsigned char *)SP[2];
-    unsigned char *q = (unsigned char *)SP[1];
-    p4cell n = SP[0];
-    SP+=3;
-    /* check overlap */
-    if ( p < q ) {
-        for (q += n, p += n; n--;)
-            *--q = *--p;
-    } else {
-        while (n--)
-            *q++ = *p++;
-    }
-}
-
 /** DEPTH ( -- depth# ) [ANS]
  * return the depth of the parameter stack before
  * the call, see => SP@ - the return-value is in => CELLS
@@ -601,15 +552,6 @@ FCode (p4_xor)
 /* Core Extension Words                                                 */
 /************************************************************************/
 
-/** BLANK ( str-ptr str-len -- )
- * => FILL a given buffer with => BL blanks
- */
-FCode (p4_blank)
-{
-    memset ((char *)SP[1], ' ', SP[0]);
-    SP+=2;
-}
-
 /** ERASE ( buffer-ptr buffer-len -- ) [ANS]
  * fill an area will zeros.
  2000 CREATE DUP ALLOT ERASE
@@ -742,9 +684,6 @@ WORDS (core) =
     P4_FXco ("CELLS",        p4_cells),
     P4_FXco ("CHAR+",        p4_char_plus),
     P4_FXco ("CHARS",        p4_chars),
-    P4_FXco ("CMOVE",        p4_cmove),
-    P4_FXco ("CMOVE>",       p4_cmove_up),
-    P4_FXco ("MOVE",         p4_move),
     P4_FXco ("DEPTH",        p4_depth),
     P4_FXco ("DROP",         p4_drop),
     P4_FXco ("DUP",          p4_dup),
@@ -764,7 +703,6 @@ WORDS (core) =
     P4_FXco ("XOR",          p4_xor),
 
     /* core extension words */
-    P4_FXco ("BLANK",        p4_blank),
     P4_FXco ("ERASE",        p4_erase),
     P4_CONSTANT ("FALSE",    P4_FALSE),
     P4_CONSTANT ("TRUE",     P4_TRUE),
