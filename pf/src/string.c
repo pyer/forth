@@ -90,6 +90,22 @@ FCode (p4_compare)
             : d < 0 ? -1 : 1;
 }
 
+/** -TRAILING ( str-ptr str-len -- str-ptr str-len' )
+ * check the given buffer if it contains whitespace at its end.
+ * If so, shorten str-len to meet the last non-whitespace
+ * character in the buffer.
+ * In the "C" and "POSIX" locales, these are: space, form-feed ('\f'), newline ('\n'), carriage return ('\r'), horizontal tab ('\t'), and vertical tab ('\v').
+ * This implementation chops all character below or equal to space ' '.
+ */
+FCode (p4_dash_trailing)
+{
+    char *s = (char *)SP[1];
+    int n = SP[0];
+    while (n > 0 && s[n - 1] <= ' ') {
+        n--;
+    }
+    SP[0] = n;
+}
 
 WORDS (string) =
 {
@@ -98,6 +114,7 @@ WORDS (string) =
     P4_FXco ("CMOVE>",       p4_cmove_up),
     P4_FXco ("MOVE",         p4_move),
     P4_FXco ("COMPARE",		   p4_compare),
+    P4_FXco ("-TRAILING",	   p4_dash_trailing),
     P4_END
 };
 

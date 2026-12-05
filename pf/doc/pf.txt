@@ -928,6 +928,11 @@ THEN
                   Continue execution.
              See: ELSE, IF.
 
+-TRAILING         ( c-addr u1 -- c-addr u2 )
+                  If u1 is greater than zero, u2 is equal to u1 less the number of spaces
+                  at the end of the character string specified by c-addr u1.
+                  If u1 is zero or the entire string consists of spaces, u2 is zero.
+
 TRUE              ( -- true )
                   Return a true flag, a single-cell value with all bits set.
 

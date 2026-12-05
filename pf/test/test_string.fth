@@ -46,5 +46,13 @@ S" below and long    " "0123456789"  expected COMPARE -1 = check
 S" above             " "hijklmno"    expected COMPARE  1 = check
 S" above and short   " "hijkl"       expected COMPARE  1 = check
 S" above and long    " "hijklmnopqr" expected COMPARE  1 = check
+
+C" xyz" tmp 4 CMOVE
+S" test -TRAILING without space " tmp count -TRAILING swap drop 3 = check
+C" xyz   " tmp 7 CMOVE
+S" test -TRAILING with spaces   " tmp count -TRAILING swap drop 3 = check
+tmp 8 erase
+S" test -TRAILING on null string" tmp count -TRAILING swap drop  0= check
+
 }Test
 
