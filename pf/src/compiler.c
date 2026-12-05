@@ -414,6 +414,38 @@ FCode (pf_immediate)
 }
 
 /* -------------------------------------------------------------- */
+/** "((POSTPONE))" ( -- ) [HIDDEN]
+ * execution compiled by => POSTPONE
+ */
+FCode (pf_postpone_execution)
+{
+    //p4xt p = *((*(p4cell **)&(IP))++);
+    p4xt p = *((*(p4xt **)&(IP))++);
+    FX_XCOMMA(p);
+    //FX_XCOMMA((p4xt)( P4_POP (IP) ));
+}
+
+/** POSTPONE ( [word] -- ) [ANS]
+ * will compile the following word at the run-time of the
+ * current-word which is a compiling-word. The point is that
+ * => POSTPONE takes care of the fact that word may be
+ * an IMMEDIATE-word that flags for a compiling word, so it
+ * must be executed (and not pushed directly) to compile
+ * sth. later. Choose this word in favour of => COMPILE
+ * (for non-immediate words) and => [COMPILE] (for immediate
+ * words)
+ */
+FCode (pf_postpone)
+{
+    pf_Q_comp_();
+    char* nfa = pf_tick_nfa();
+    if (! (NAMEFLAGS(nfa) & P4xIMMEDIATE))
+        FX_COMPILE (pf_postpone);
+    FX_XCOMMA (name_to_cfa(nfa));
+}
+P4COMPILE (pf_postpone, pf_postpone_execution, P4_SKIPS_NOTHING);
+
+/* -------------------------------------------------------------- */
 /** RECURSE ( ? -- ? ) [ANS]
  * when creating a colon word the name of the currently-created
  * word is smudged, so that you can redefine a previous word
@@ -426,11 +458,10 @@ FCode (pf_immediate)
    now use
    : GREAT-WORD DUP . 1- ?DUP IF RECURSE THEN ;
  */
-FCode (p4_recurse)
+FCode (pf_recurse)
 {
     pf_Q_comp_();
-    p4xt xt = name_to_cfa (LATEST);
-    FX_XCOMMA (xt);
+    FX_XCOMMA (name_to_cfa (LATEST));
 }
 
 /* -------------------------------------------------------------- */
@@ -1074,7 +1105,8 @@ WORDS (compiler) =
     P4_SXco (";",            pf_semicolon),
     P4_SXco ("EXIT",         pf_exit),
     P4_FXco ("IMMEDIATE",    pf_immediate),
-    P4_IXco ("RECURSE",      p4_recurse),
+    P4_SXco ("POSTPONE",     pf_postpone),
+    P4_IXco ("RECURSE",      pf_recurse),
     P4_FXco (",",            pf_comma),
     P4_FXco ("C,",           pf_c_comma),
     P4_FXco ("ALIGN",        pf_align),

@@ -146,6 +146,29 @@ cr
 
 ." Testing compiler words"
 Test{
+
+: ENDIF POSTPONE THEN ; IMMEDIATE
+: test-endif IF 1 ELSE 0 ENDIF ;
+S" check POSTPONE 1 " true test-endif check
+
+: state@-now ( -- f ) state @ ; immediate
+: state@     ( -- f ) POSTPONE state@-now ;
+S" check POSTPONE 2 " state@ state @ = check
+
+: POSTPONE-S" postpone S" ; immediate
+: xyz POSTPONE-S" XYZ" ;
+S" check POSTPONE 3 " xyz swap drop 3 = check 
+\ S" check POSTPONE 4 "  xyz "xyz" compare 0= check 
+
+: POSTPONE-['] POSTPONE ['] ; immediate
+: TICK123 123 ;
+: PTICK POSTPONE-['] TICK123 ; immediate
+S" check POSTPONE [']      " PTICK EXECUTE 123 = check 
+
+: POSTPONE-[CHAR] postpone [char] ; immediate
+S" check POSTPONE [char] 1 " POSTPONE-[CHAR] * 42 = check 
+S" check POSTPONE [char] 2 " POSTPONE-[CHAR] Hello 72 = check 
+
 ( Be sure factorial uses RECURSE )
 S" check RECURSE    " 4 factorial 24 = check
 
