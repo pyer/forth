@@ -152,7 +152,7 @@ FCode (pf_dot_status)
 const char* pf_version_string(void)
 {
     return
-        "\nPyer's Forth "VERSION
+        "Pyer's Forth "VERSION
         "\n(" MAKEDATE " " MAKETIME ")"
         "\n";
 }
@@ -162,6 +162,7 @@ const char* pf_version_string(void)
  */
 FCode (pf_dot_version)
 {
+    pf_cr_();
     pf_outs (pf_version_string ());
 }
 
