@@ -1,4 +1,5 @@
 \ PF unit tests
+include lib/colors.fth
 
 variable tests
 variable success
@@ -14,10 +15,19 @@ variable stack-depth
 : errors+
   1 errors +! ;
 
+: .tests
+  tests @ . ." tests, " ;
+
+: .success
+  success @ green . ." success, " ;
+
+: .errors
+  errors @ dup if red then . ." errors" ;
+
 : check ( addr count flag -- )
   tests+
   if success+ drop drop
-  else type ." failed" cr errors+ then ;
+  else red type ." failed !" reset cr errors+ then ;
 
 : Test{
   0 tests !
@@ -28,8 +38,9 @@ variable stack-depth
 
 : }Test ( -- )
   depth stack-depth @ =
-  if   tests @ . ." tests, " success @ . ." success, " errors @ . ." errors"
-  else ." Stack error"
+  if   .tests .success .errors
+  else red ." Stack error"
   then
+  reset
   cr ;
 
