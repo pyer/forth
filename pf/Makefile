@@ -43,10 +43,10 @@ manual:
 
 test:
 	@pf test/core.fth
+	@pf test/control_flow.fth
+	@pf test/create_does.fth
 	@pf test/string.fth
 	@pf test/floating.fth
-	@pf test/does.fth
-	@pf test/control_flow.fth
 	@pf -e quit
 	@pf -i test/options.fth -e test_execute
 	@pf -i test/options.fth -e test_include
