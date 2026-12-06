@@ -813,7 +813,7 @@ FCode (pf_s_quote)
         register p4cell n;
         pf_parse_word('"');
         p = PAD;
-    n = word_len;
+        n = word_len;
         *p++ = n;
         memcpy (p, word_ptr, n);
         *--SP = (p4cell)p;
