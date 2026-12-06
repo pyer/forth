@@ -243,9 +243,6 @@ FCode (pf_state)
 }
 
 /* -------------------------------------------------------------- */
-FCode (pf_semicolon_execution);
-FCode (pf_semicolon);
-
 /** "((CREATE))" ( -- pfa ) [HIDDEN]
  * the runtime compiled by => CREATE which
  * is not much unlike a => VARIABLE
@@ -274,25 +271,6 @@ FCode (pf_create)
 }
 
 P4RUNTIME(pf_create, pf_create_RT);
-
-/** "((<BUILDS))" ( -- pfa ) [HIDDEN]
- */
-FCode (pf_builds_RT)
-{
-    *--SP = (p4cell)( WP_PFA + 1 );
-}
-
-/** <BUILDS ( 'name' -- )
- * Synonym of CREATE
- * Not ANSI
- */
-FCode (pf_builds)
-{
-    p4_header_in();
-    FX_RUNTIME (pf_builds);
-    FX_RCOMMA (0);
-}
-P4RUNTIME(pf_builds, pf_builds_RT);
 
 /* -------------------------------------------------------------- */
 /** "(DOES>)" ( -- pfa ) [HIDDEN]
@@ -1060,30 +1038,6 @@ FCode (pf_endof)
 P4COMPILE (pf_endof, pf_branch_execution, P4_SKIPS_OFFSET);
 
 /* -------------------------------------------------------------- */
-/*
-STATE  
-<BUILDS CREATE  DOES>
-:  ;
-IMMEDIATE
-, C,  ALLOT
-CONSTANT  
-VARIABLE
-LITERAL  
-[']  ]
-
-IF ELSE THEN
-BEGIN UNTIL WHILE REPEAT AGAIN
-DO I J LEAVE LOOP
-VOCABULARY
-
-not implemented
-+LOOP
-
-not here
-."
-ABORT"
-
- */
 
 WORDS (compiler) =
 {
@@ -1099,7 +1053,6 @@ WORDS (compiler) =
     /* definition checks */
     P4_FXco ("STATE",        pf_state),
     P4_RTco ("CREATE",       pf_create),
-    P4_RTco ("<BUILDS",      pf_builds),
     P4_SXco ("DOES>",        pf_does),
     P4_RTco (":",            pf_colon),
     P4_SXco (";",            pf_semicolon),

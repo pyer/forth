@@ -1,10 +1,10 @@
 include test/tester.fth
-." Testing <BUILDS ... DOES> ... "
+." Testing CREATE ... DOES> ... "
 Test{
 
 \ Create a constant which is the opposite
 \ 9 oups X X . ==> -9
-: OUPS <BUILDS , DOES> @ NEGATE ;
+: OUPS CREATE , DOES> @ NEGATE ;
 
 9 OUPS x
 S" Test x " x -9 = check

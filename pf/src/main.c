@@ -247,11 +247,12 @@ int main (int argc, char** argv)
     switch (setjmp (jump_loop)) {
     /* classify unhandled throw codes */
     case 'A': /* do abort */
-        SP = S0;        /* stacks */
+        SP = S0;             /* stacks */
 #if defined PF_WITH_FLOATING
         FP = F0;
         precision = 6;
 #endif
+        STATE = P4_FALSE;    /* force return to interpreter */
         break;
     case 'X': /* do quit */
         pf_cr_();

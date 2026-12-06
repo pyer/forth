@@ -852,9 +852,8 @@ FCode (pf_dot_paren)
 }
 
 /* -------------------------------------------------------------- */
-/* >BODY is known to work on both DOES-style and VAR-style words
- * and it will even return the thread-local address of remote-style words
- * (DOES-style words are <BUILDS and CREATE)
+/* >BODY is known to work on both DOES-style (as CREATE) and VAR-style words
+ * and it will even return the thread-local address of remote-style words.
  */
 p4cell * cfa_to_body (p4xt xt)
 {

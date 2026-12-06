@@ -275,15 +275,10 @@ FCode (pf_see)
     } else if (*xt == pf_create_RT_) {
         pf_outs("CREATE ");
         pf_dot_name (nfa);
-    } else if (*xt == pf_builds_RT_) {
-        pf_outs("<BUILDS ");
-        pf_dot_name (nfa);
     } else if (*xt == pf_does_RT_) {
-        pf_outs("<BUILDS ");
+        pf_outs("CREATE ");
         pf_dot_name (nfa);
         pf_outs("DOES> ??? ");
-        pf_outf("DOES> %p ", xt);
-        //pf_decompile_rest(NULL, rest);
         pf_outs(";");
     } else if (*xt == pf_constant_RT_) {
         pf_outf("%d CONSTANT ", (p4cell)*rest);

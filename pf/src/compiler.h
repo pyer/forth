@@ -101,14 +101,13 @@ FCode (pf_forward_resolve);
 
 FCode (pf_create_RT);
 FCode (pf_create);
-FCode (pf_builds_RT);
-FCode (pf_builds);
 FCode (pf_does_RT);
 FCode (pf_does);
 
 FCode (pf_colon_RT);
 FCode (pf_colon);
 
+FCode (pf_semicolon);
 FCode (pf_semicolon_execution);
 FCode (pf_does_execution);
 FCode (pf_literal_execution);

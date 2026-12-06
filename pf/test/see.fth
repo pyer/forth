@@ -8,27 +8,12 @@ CR ." SEE returns : "
 see NEW-WORD
 CR
 
-<BUILDS new-builds
-CR ." You must see:"
-CR ." <BUILDS NEW-BUILDS"
-CR ." SEE returns : "
-see NEW-BUILDS
-CR
-
 : def1 create  42 , does> @ . ;
 def1 word1
 CR ." You must see:"
-CR ." <BUILDS WORD1 DOES> ??? DOES> 0x7f8dd7cf8488 ;"
+CR ." CREATE WORD1 DOES> ??? ;"
 CR ." SEE returns : "
 see WORD1
-CR
-
-: def2 <builds 42 , does> @ . ;
-def2 word2
-CR ." You must see:"
-CR ." <BUILDS WORD2 DOES> ??? DOES> 0x7f8dd7cf8508 ;"
-CR ." SEE returns : "
-see WORD2
 CR
 
 42 constant LEVEL
