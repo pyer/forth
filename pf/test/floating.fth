@@ -8,7 +8,7 @@ Test{
 S" test PRECISON   " precision @ 6 = check \ default precision
 \ S" test FALIGN",     p4_d_f_align)
 \ S" test FALIGNED",   p4_d_f_aligned)
-S" test >FLOAT     " S" 1.234" >float 1.234 F= and check
+S" test >FLOAT     " S" 1.234 " >float 1.234 F= and check ( the float string must be ended with a space )
 S" test S>F        " 1 S>F 1.0 F= check
 S" test F>S        " 1.234 F>S 1 = check
 S" test F!         " 1.234 tmp F! tmp F@ 1.234 F= check
