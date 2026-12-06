@@ -1,4 +1,14 @@
 \ PF unit tests
+\
+\ Typical test:
+\ Test{ S" title" tested-word check }Test
+\   tested-word must return a flag
+\
+\ Example:
+\ Test{
+\ S" test default BASE is decimal " base @ 10 = check
+\ }Test
+
 include lib/colors.fth
 
 variable tests
