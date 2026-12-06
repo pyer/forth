@@ -42,14 +42,14 @@ manual:
 	sudo gzip -f /usr/share/man/man1/pf.1
 
 test:
-	@pf test/test_core.fth
-	@pf test/test_string.fth
-	@pf test/test_floating.fth
-	@pf test/test_does.fth
-	@pf test/test_control_flow.fth
+	@pf test/core.fth
+	@pf test/string.fth
+	@pf test/floating.fth
+	@pf test/does.fth
+	@pf test/control_flow.fth
 	@pf -e quit
-	@pf -i test/test_options.fth -e test_execute
-	@pf -i test/test_options.fth -e test_include
-	@pf -i test/test_options.fth -e test_skip -s
-	@test/test_shebang.fth
+	@pf -i test/options.fth -e test_execute
+	@pf -i test/options.fth -e test_include
+	@pf -i test/options.fth -e test_skip -s
+	@test/shebang.fth
 
