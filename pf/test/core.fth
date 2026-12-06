@@ -144,6 +144,13 @@ cr
 ." Testing compiler words"
 Test{
 
+DECIMAL
+: four [ 2 2 + ] literal ;
+S" test LITERAL    " four 4 = check
+S" test binary     " 0b10000 16 = check
+S" test hexa       " 0x10    16 = check
+S" test octal      " 0o20    16 = check
+
 : ENDIF POSTPONE THEN ; IMMEDIATE
 : test-endif IF 1 ELSE 0 ENDIF ;
 S" test POSTPONE 1 " true test-endif check
