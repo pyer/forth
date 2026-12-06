@@ -9,11 +9,11 @@ include test/tester.fth
   false IF 1 ELSE 2 THEN 2 = ;
 
 Test{
-S" check before  " DEPTH 2 = check
-S" check IF THEN " test-if-then check
-S" check IF      " test-if check
-S" check ELSE    " test-else check
-S" check after   " DEPTH 2 = check
+S" test before  " DEPTH 2 = check
+S" test IF THEN " test-if-then check
+S" test IF      " test-if check
+S" test ELSE    " test-else check
+S" test after   " DEPTH 2 = check
 }Test
 
 CR
@@ -31,9 +31,9 @@ VARIABLE counter
   counter @ 3 = ;
 
 Test{
-S" check before  " DEPTH 2 = check
-S" check WHILE   " test-while check
-S" check after   " DEPTH 2 = check
+S" test before  " DEPTH 2 = check
+S" test WHILE   " test-while check
+S" test after   " DEPTH 2 = check
 }Test
 
 CR
@@ -48,9 +48,9 @@ CR
   counter @ 4 = ;
 
 Test{
-S" check before  " DEPTH 2 = check
-S" check UNTIL   " test-until check
-S" check after   " DEPTH 2 = check
+S" test before  " DEPTH 2 = check
+S" test UNTIL   " test-until check
+S" test after   " DEPTH 2 = check
 }Test
 
 CR
@@ -65,12 +65,12 @@ CR
   ENDCASE ;
 
 Test{
-S" check before  " DEPTH 2 = check
-S" check case 1  " 1 test-case 11 = check
-S" check case 2  " 2 test-case 22 = check
-S" check case 3  " 3 test-case 33 = check
-S" check case 4  " 4 test-case 44 = check
-S" check after   " DEPTH 2 = check
+S" test before  " DEPTH 2 = check
+S" test case 1  " 1 test-case 11 = check
+S" test case 2  " 2 test-case 22 = check
+S" test case 3  " 3 test-case 33 = check
+S" test case 4  " 4 test-case 44 = check
+S" test after   " DEPTH 2 = check
 }Test
 
 CR
@@ -91,9 +91,9 @@ CR
   5 = ;
 
 Test{
-S" check before   " DEPTH 2 = check
-S" check DO LOOP  " test-loop check
-S" check DO +LOOP " test+loop check
-S" check after    " DEPTH 2 = check
+S" test before   " DEPTH 2 = check
+S" test DO LOOP  " test-loop check
+S" test DO +LOOP " test+loop check
+S" test after    " DEPTH 2 = check
 }Test
 
