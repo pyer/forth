@@ -43,6 +43,8 @@ manual:
 
 test:
 	@pf test/core.fth
+	@pf test/interpreter.fth
+	@pf test/compiler.fth
 	@pf test/control_flow.fth
 	@pf test/create_does.fth
 	@pf test/string.fth
