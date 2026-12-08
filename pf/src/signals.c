@@ -14,6 +14,7 @@
 #include "macro.h"
 
 #include "compiler.h"
+#include "interpret.h"
 #include "exception.h"
 #include "terminal.h"
 
@@ -69,9 +70,18 @@ void pf_init_signals (void)
 }
 
 /* -------------------------------------------------------------- */
+
+p4xt signal_handlers[32];
+
+/* -------------------------------------------------------------- */
 static void sig_handler(int sig)    /* Signal handler for Forth word */
 {
-    puts("Forth callback does not work yet !"); /* FIXME: */
+    //puts("Forth callback does not work yet !");
+    if (signal_handlers[sig] == 0) {
+      puts("signal handler not installed");
+    } else {
+      pf_call(signal_handlers[sig]);
+    }
 }
 
 /* -------------------------------------------------------------- */
@@ -89,10 +99,14 @@ FCode (pf_raise_signal)
 FCode (pf_install_signal)    
 {
 
-    int sig = *SP++;      // signal#
-//    p4xt xt = (p4xt)*SP;  // handler-xt*
-    SP++;
-    signal (sig, sig_handler);
+    int sig = *SP++;         // signal#
+    p4xt xt = (p4xt)*SP++;   // handler-xt*
+    if (sig<0 || sig>31) {
+      puts("ERROR: invalid signal number");
+    } else {
+      signal_handlers[sig] = xt;
+      signal (sig, sig_handler);
+    }
 }
 
 /* -------------------------------------------------------------- */

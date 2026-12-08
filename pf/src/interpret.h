@@ -43,4 +43,5 @@ FCode (pf_reveal);
 void pf_interpret( char *buf, int len, int n );
 void pf_include(const char *name, int len);
 
+void pf_call (p4xt xt);
 #endif
