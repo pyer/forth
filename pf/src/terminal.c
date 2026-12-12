@@ -238,29 +238,6 @@ FCode(pf_spaces)
     pf_flush();
 }
 
-/* -------------------------------------------------------------- */
-/** AT-XY ( col line -- )
- * move the cursor to the specified position on the screen -
- * this is usually done by sending a corresponding esc-sequence
- * to the terminal. 
- */
-FCode (pf_atxy)
-{
-    printf ("\033[%d;%dH", (int)SP[0] + 1, (int)SP[1] + 1);
-    SP += 2;
-}
-
-/** PAGE ( -- )
- * Move to another page for output.  Actual function depends on the output device.
- * On a terminal, PAGE clears the screen and resets the cursor position
- * to the upper left corner.
- * On a printer, PAGE performs a form feed.
- */
-FCode (pf_page)
-{
-    printf ("\033[2J");
-}
-
 
 /************************************************************************/
 /* Input from keyboard.                                                 */
@@ -635,8 +612,6 @@ WORDS (terminal) =
     P4_FXco ("TYPE",         pf_type),
     P4_FXco ("SPACE",        pf_space),
     P4_FXco ("SPACES",       pf_spaces),
-    P4_FXco ("AT-XY",        pf_atxy),
-    P4_FXco ("PAGE",         pf_page),
 
     P4_FXco ("MORE",         pf_more),
     P4_FXco ("MORE?",        pf_more_Q),

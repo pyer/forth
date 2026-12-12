@@ -32,8 +32,7 @@
 \ 
  
 : ESC 27 emit ;
-
-: RESET   ( -- )    ESC ." [0m" ;
+: RESET-COLORS ( -- ) ESC ." [0m" ;
 
 \ Regular foreground colors
 : BLACK   ( -- )    ESC ." [30m" ;

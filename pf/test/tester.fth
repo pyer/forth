@@ -37,7 +37,7 @@ variable stack-depth
 : check ( addr count flag -- )
   tests+
   if success+ drop drop
-  else red type ." failed !" reset cr errors+ then ;
+  else red type ." failed !" reset-colors cr errors+ then ;
 
 : Test{
   0 tests !
@@ -51,6 +51,6 @@ variable stack-depth
   if   .tests .success .errors
   else red ." Stack error"
   then
-  reset
+  reset-colors
   cr ;
 
